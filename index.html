@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>British Public School Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins;}
+body{background:linear-gradient(135deg,#020617,#0f172a,#1e293b);color:#fff; overflow-x: hidden;}
+
+/* --- MODIFIED: PROFESSIONAL CSS LOGO INSTEAD OF IMAGE --- */
+.professional-logo {
+    width: 150px; height: 150px;
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    border: 4px solid #8b5cf6;
+    border-radius: 30px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    box-shadow: 0 0 30px rgba(139, 92, 246, 0.4);
+    margin-bottom: 25px;
+    position: relative;
+}
+.professional-logo .main-text { font-size: 48px; font-weight: 800; color: #fff; letter-spacing: -2px; }
+.professional-logo .sub-text { font-size: 10px; font-weight: bold; color: #8b5cf6; letter-spacing: 2px; }
+
+/* --- PROFESSIONAL SPLASH & LOGO SCREENS --- */
+#welcomeScreen, #instaLoader {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle, #1e293b, #020617);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    z-index: 20000; text-align: center; padding: 20px;
+}
+#instaLoader { display: none; z-index: 21000; background: rgba(2, 6, 23, 0.98); }
+
+.loader-text { font-size: 20px; font-weight: bold; color: #ff4444; margin-bottom: 5px; }
+.loader-stats { font-size: 16px; color: #ffcc00; font-weight: 600; line-height: 1.4; margin-bottom: 25px; }
+
+.enter-btn {
+    padding: 12px 35px; background: #8b5cf6; color: #fff; 
+    text-decoration: none; border-radius: 50px; font-weight: bold;
+    cursor: pointer; border: none; transition: 0.3s; box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+}
+
+/* --- DASHBOARD STYLES (NO CHANGES AS PER REQUEST) --- */
+.top-alert{ text-align:center; background:#dc2626; padding:10px; font-weight:bold; font-size: 14px; }
+.header{text-align:center; padding:20px;}
+.header h1{color:#8b5cf6; font-size: 26px;}
+.insta{ display:inline-block; margin-top:10px; padding:8px 20px; background:linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); border-radius:50px; color:#fff; text-decoration:none; cursor: pointer; font-weight: 600; }
+
+.tabs{display:flex; justify-content:center; flex-wrap:wrap; gap:8px; padding:10px; position: sticky; top: 0; background: #0f172a; z-index: 100;}
+.tabs button{ padding:10px 15px; border:none; border-radius:12px; background:#1e293b; color:#fff; cursor:pointer; font-size: 13px; }
+.tabs button.active{background:#8b5cf6;}
+
+.section{display:none; padding: 10px;}
+.section.active{display:block; animation: fadeIn 0.4s;}
+@keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+
+.card{ margin:10px auto; max-width: 600px; padding:20px; border-radius:20px; background:rgba(255,255,255,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+.card h3 { margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px; }
+
+.item{ background:rgba(255,255,255,0.08); padding:12px; margin-top:10px; border-radius:12px; display:flex; justify-content:space-between; align-items:center; font-size:13px; gap: 10px; }
+.item span { flex: 1; word-break: break-word; }
+
+.call{background:#22c55e; padding:6px 12px; border-radius:8px; color:#000; text-decoration:none; font-weight: bold; font-size: 12px;}
+.warning-card{border: 2px solid #dc2626; background: rgba(220, 38, 38, 0.1);}
+
+input,textarea{width:100%; padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,0.1); background:#0f172a; color:#fff; margin-top:10px; font-family: Poppins;}
+textarea { resize: vertical; min-height: 80px; }
+button.submit{ width:100%; margin-top:10px; padding:12px; border:none; border-radius:12px; background:#8b5cf6; color:#fff; cursor:pointer; font-weight: bold; font-family: Poppins; }
+
+.feedback-item { background:rgba(255,255,255,0.05); padding:15px; margin-top:12px; border-radius:15px; border: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; }
+.feedback-text { font-size: 14px; line-height: 1.5; color: rgba(255,255,255,0.9); flex: 1; word-break: break-word; }
+.btn-delete { background: #ef4444; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-weight: 600; font-size: 12px; cursor: pointer; font-family: Poppins; transition: background 0.2s; white-space: nowrap; }
+
+.footer{text-align:center; padding:30px; font-size:12px; opacity:0.6;}
+</style>
+</head>
+
+<body>
+
+<div id="welcomeScreen">
+    <div class="professional-logo">
+        <div class="main-text">BPS</div>
+        <div class="sub-text">GAYA • BIHAR</div>
+    </div>
+    <div class="loader-text">🏫 British Public School, Gaya</div>
+    <div class="loader-stats">
+        Bihar Number 1 Lower Study School <br>
+        200% Fees | 2% Study | 0% Result
+    </div>
+    <button class="enter-btn" onclick="enterDashboard()">Enter Website</button>
+</div>
+
+<div id="instaLoader">
+    <div class="professional-logo" style="width:100px; height:100px; border-radius:20px;">
+        <div class="main-text" style="font-size:30px;">BPS</div>
+    </div>
+    <div class="loader-text">🚨 Bihar Number 1 Lower Study School 🚨</div>
+    <div class="loader-stats">
+        200% Fees | 2% Study | 0% Result
+    </div>
+    <button class="enter-btn" style="background:#22c55e; color:#000;" onclick="goToInstagram()">Open Instagram Link</button>
+    <p style="margin-top:20px; font-size:12px; cursor:pointer;" onclick="closeInstaScreen()">← Go Back</p>
+</div>
+
+<div id="mainContent" style="display:none;">
+    <div class="top-alert">🚨 200% Fees | 2% Study | 0% Result 🚨</div>
+
+    <div class="header">
+        <h1>🏫 British Public School</h1>
+        <p>Manpur, Gaya, Bihar</p>
+        <div class="insta" onclick="showInstaScreen()">📸 Open Instagram</div>
+    </div>
+
+    <div class="tabs">
+        <button onclick="showTab(event,'students')" class="active">Students</button>
+        <button onclick="showTab(event,'teachers')">Teachers</button>
+        <button onclick="showTab(event,'management')">Management</button>
+        <button onclick="showTab(event,'warning')">Warning</button>
+        <button onclick="showTab(event,'feedback')">Feedback</button>
+    </div>
+
+    <div class="section active" id="students">
+        <div class="card">
+            <h3>Total Students: <span id="count">0</span></h3>
+            <input type="text" id="search" placeholder="Search by name or mobile..." onkeyup="searchStudent()">
+            <div id="studentList"></div>
+        </div>
+    </div>
+
+    <div class="section" id="teachers">
+        <div class="card">
+            <h3>Teacher Quality</h3>
+            <div id="teacherList"></div>
+        </div>
+    </div>
+
+    <div class="section" id="management">
+        <div class="card">
+            <h3>Management</h3>
+            <div class="item">Principal — Chaitaliya Roy</div>
+            <div class="item">Local Principal — Dhananjay</div>
+            <div class="item" style="color:#ffcc00; font-weight: bold;">⚠️ Needs Urgent Improvement</div>
+        </div>
+    </div>
+
+    <div class="section" id="warning">
+        <div class="card warning-card">
+            <h3>🚨 60+ Warning System</h3>
+            <div id="warningList"></div>
+        </div>
+    </div>
+
+    <div class="section" id="feedback">
+        <div class="card">
+            <h3>Submit Feedback</h3>
+            <p style="font-size: 12px; color: rgba(255,255,255,0.7);">Your feedback helps us improve.</p>
+            <textarea id="feedbackInput" placeholder="Write your complaint or suggestion here..."></textarea>
+            <button class="submit" onclick="addFeedback()">Submit Feedback</button>
+        </div>
+        <div class="card warning-card">
+            <h3>All Submitted Feedback</h3>
+            <div id="feedbackList"></div>
+        </div>
+    </div>
+
+    <div class="footer">
+        Website Developed by Dhananjay Chaturley & Bhimraj Prasad
+    </div>
+</div>
+
+<script>
+// --- ALL DATA & LOGIC (SAME AS YOUR CODE) ---
+const students = [["Gyan Prakash","6206617947"],["Roshan Lal","9263212945"],["Simi","9162844288"],["Afsana Khatoon","7667558903"],["Aftab Alam","7870654924"],["Ajay Kumar","7250131933"],["Ekke Raj","8797594653"],["Akshay Kumar","9204053621"],["Krishna Kumar","7979803439"],["Kritika Kumari","7061276497"],["Kuleshwar Kumar","9031103963"],["Kumar Singh","98252236478"],["Mangal Chand","8797189080"],["Manoj Kumar","7870292200"],["Motilal","9507242941"],["Om Prakash","99391818119"],["Payal Sharma","97715144434"],["Pooja Kumari","7903037760"],["Sonu Jaykar","7764889681"],["Gopal","926225301"],["Gudiya","9308624124"],["Gulab","9234304713"],["Student 01","9852491785"],["Student 02","9873639966"],["Student 03","9905284778"],["Student 04","9931004981"],["Student 05","991070216"],["Student 06","9934681505"],["Student 07","9934859649"],["Student 08","9939406698"],["Student 09","9955549034"],["Student 10","9955799988"],["Student 11","9006086306"],["Student 12","9031138063"],["Student 13","9031949975"],["Student 14","9097806600"],["Student 15","9135446140"],["Student 16","9204041234"],["Student 17","9234347689"],["Student 18","9234429203"],["Student 19","9234955512"],["Student 20","9263743348"]];
+const teacherData = [["Angad Sir","Low Quality"],["Anurag Sir","Low Quality"],["Ranjit Sir","Low Quality"],["Loknath Sir","Low Quality"],["Sunil Sir","Average"],["Ghanshyam Sir","Low Quality"],["Jairam Sir","Low Quality"],["Rizwana Ma’am","Low Quality"]];
+const warnings = ["Teaching quality poor","Students not satisfied","Weak academic system","Poor environment","Low engagement","Weak monitoring","Needs modernization","Low discipline","Concept clarity missing","Outdated teaching","No practical learning","English weak","Maths inconsistent","Science weak","Grammar unclear","Teacher training needed","Communication gap","Leadership weak","Planning poor","Execution weak","Facilities poor","Cleanliness issue","Infrastructure weak","Student motivation low","Career guidance weak","Digital tools missing","Policies weak","Evaluation weak","Student attention low","Support system weak","Extra activities missing","Management structure weak","Transparency missing","Supervision low","Performance tracking weak","Student growth limited","Learning environment poor","Teaching consistency low","Interaction weak","Feedback system weak","Discipline inconsistent","Exam prep weak","Attendance weak","Parent communication weak","Student stress high","Teacher accountability low","Skill development missing","Library low usage","Class control weak","Overall quality low","Urgent improvement needed","Critical system failure","Immediate action required"];
+
+function enterDashboard() {
+    document.getElementById('welcomeScreen').style.display = 'none';
+    document.getElementById('mainContent').style.display = 'block';
+}
+function showInstaScreen() { document.getElementById('instaLoader').style.display = 'flex'; }
+function closeInstaScreen() { document.getElementById('instaLoader').style.display = 'none'; }
+function goToInstagram() {
+    window.open('https://www.instagram.com/british.public.school', '_blank');
+    closeInstaScreen();
+}
+
+function loadStudents(data){
+    document.getElementById("studentList").innerHTML = data.map(s=>`<div class="item"><span><b>${s[0]}</b><br><small>${s[1]}</small></span><a class="call" href="tel:${s[1]}">📞 Call</a></div>`).join('');
+    document.getElementById("count").innerText = data.length;
+}
+
+function searchStudent(){
+    let v = document.getElementById("search").value.toLowerCase();
+    loadStudents(students.filter(s=>s[0].toLowerCase().includes(v) || s[1].includes(v)));
+}
+
+function showTab(e,id){
+    document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+    document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    e.target.classList.add("active");
+}
+
+let fb=JSON.parse(localStorage.getItem("fb"))||[];
+function renderFB(){
+    if(fb.length === 0) {
+        document.getElementById("feedbackList").innerHTML = '<p style="text-align:center; font-size:12px; opacity:0.7; padding:10px;">No feedback submitted yet.</p>';
+        return;
+    }
+    document.getElementById("feedbackList").innerHTML=fb.map((f,i)=>`
+        <div class="feedback-item">
+            <div class="feedback-text">${f}</div>
+            <button class="btn-delete" onclick="deleteFB(${i})">Delete</button>
+        </div>
+    `).join("");
+}
+function addFeedback(){ 
+    let v=document.getElementById("feedbackInput").value; 
+    if(!v.trim()) { alert("Please write something before submitting."); return; }
+    fb.unshift(v);
+    localStorage.setItem("fb",JSON.stringify(fb)); 
+    document.getElementById("feedbackInput").value=""; renderFB(); 
+}
+function deleteFB(i){
+    if(confirm("Are you sure you want to delete this feedback? (Password required)")) {
+        if(prompt("Admin Password?")==="778"){ 
+            fb.splice(i,1); 
+            localStorage.setItem("fb",JSON.stringify(fb)); 
+            renderFB(); 
+        } else {
+            alert("Wrong password!");
+        }
+    }
+}
+
+window.onload = () => {
+    loadStudents(students);
+    renderFB();
+    document.getElementById("teacherList").innerHTML = teacherData.map(t=>`<div class="item"><span>${t[0]}</span><span style="font-weight:bold;">${t[1]}</span></div>`).join('');
+    document.getElementById("warningList").innerHTML = warnings.map(w=>`<div class="item">⚠️ ${w}</div>`).join('');
+};
+</script>
+
+</body>
+</html>
